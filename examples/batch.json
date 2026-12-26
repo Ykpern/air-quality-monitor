@@ -1,0 +1,46 @@
+[
+  {
+    "id": "baseline",
+    "scenario": {
+      "window": 2,
+      "pm_threshold": 25,
+      "co2_threshold": 1000,
+      "samples": [
+        {
+          "pm": 10,
+          "co2": 500
+        },
+        {
+          "pm": 40,
+          "co2": 1200
+        },
+        {
+          "pm": 50,
+          "co2": 1300
+        }
+      ]
+    }
+  },
+  {
+    "id": "repeat",
+    "scenario": {
+      "window": 2,
+      "pm_threshold": 25,
+      "co2_threshold": 1000,
+      "samples": [
+        {
+          "pm": 10,
+          "co2": 500
+        },
+        {
+          "pm": 40,
+          "co2": 1200
+        },
+        {
+          "pm": 50,
+          "co2": 1300
+        }
+      ]
+    }
+  }
+]
