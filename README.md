@@ -8,20 +8,30 @@ The monitor highlights why a single sensor exceedance and persistent exposure ar
 
 The monitoring workflow aggregates stored sample measurements and rolling reports. The independent exposure module counts threshold exceedances, sums positive excess and tracks consecutive runs; a sample alert is marked when its run reaches the configured window.
 
+### Consecutive threshold exposure
+
+The exposure integrator processes PM and CO2 separately, resetting a streak on a normal reading and accumulating positive excess.
+
 ```mermaid
 flowchart TD
-    A["PM and CO2 sample readings"]
-    B["Aggregate stored telemetry"]
-    C["Track consecutive exceedances"]
-    D["Air sensor exposure report"]
-    A --> B
-    A --> C
-    B --> D
-    C --> D
-    D --> E["CLI or local HTTP response"]
+    A["Sample series and channel thresholds"] --> B["Select a channel"]
+    B --> C["Read next sample value"]
+    C --> D{"Above channel threshold?"}
+    D -->|Yes| E["Increase exceedance count, streak and excess sum"]
+    D -->|No| F["Reset streak"]
+    E --> G["Update longest observed run"]
+    F --> G
+    G --> H{"Streak reaches configured window?"}
+    H -->|Yes| I["Mark sample alert"]
+    H -->|No| J["Mark no sample alert"]
+    I --> K{"More samples for this channel?"}
+    J --> K
+    K -->|Yes| C
+    K -->|No| L["Store channel-level exposure metrics"]
+    L --> M{"Another channel?"}
+    M -->|Yes| B
+    M -->|No| N["Return PM and CO2 report"]
 ```
-
-The two branches use the same input. `exposure_integrator.py` contributes its own findings to the report assembled by `air_quality_report.py`, so the results can be inspected side by side.
 
 ## Getting started
 
